@@ -6,6 +6,42 @@
 
 # Kellnr - The private crate registry
 
+## 🚀 团队本地开发与启动指南 (中文说明)
+
+### 1. 配置 Git 协作环境 (第一步)
+本项目配置了双源 Git：**从官方拉取更新，推送到我们自己的团队仓库**。
+在开始开发前，请务必运行以下脚本配置你的 Git Push 地址：
+- **Windows 用户**: 双击运行根目录下的 `setup_git_push_url.bat`
+- **Mac/Linux 用户**: 在终端执行 `./setup_git_push_url.sh`
+
+### 2. 如何启动项目
+项目分为前端 (Vue) 和后端 (Rust)。为了在本地启动运行，请按照以下步骤操作：
+
+**环境前置要求 (Windows 用户注意)：**
+- 本项目依赖 `aws-lc-sys`，在 Windows 上编译需要安装 **Windows 10/11 SDK** 和 **C++ 构建工具**。
+- 请打开 `Visual Studio Installer`，在你的 Visual Studio 2022 构建工具中，勾选并安装：
+  1. `使用 C++ 的桌面开发` (Desktop development with C++)
+  2. `Windows 10/11 SDK`
+  3. `C++ Clang tools for Windows` (如果需要)
+
+**第一步：构建前端 UI**
+```bash
+cd ui
+npm install
+npm run build
+cd ..
+```
+*构建完成后，需要将 `ui/dist/` 目录下的所有文件复制到 `crates/embedded-resources/static/` 目录中。*
+
+**第二步：启动后端服务**
+在项目根目录下，运行以下命令启动 Rust 后端：
+```bash
+cargo run -- start
+```
+*(首次启动需要编译较多 Rust 依赖，大约需要几分钟，请耐心等待。编译完成后，服务默认运行在 `http://localhost:8000`)*
+
+---
+
 Kellnr is an open-source [Rust](https://www.rust-lang.org) registry for crates. Think of [crates.io](https://crates.io) but on your own hardware.
 
  > [!NOTE]  
